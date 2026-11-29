@@ -63,6 +63,32 @@ namespace FakeLogOutput
             string information = $"#{now:yyyy-MM-dd HH:mm:ss} from:FakeLogOutput, no real meaning.";
             FileWriter.Log(information);
             
+            string[] level = {"INFO","WARNING","ERROR"};
+            string[] path = {"login","register","blog"};
+            int[] status = {100,200,300,400,500};
+            for (int i = 0; i < line; i++)
+            {
+                int randomNumber = Random.Shared.Next(0,3);
+                int randomNumber2 = Random.Shared.Next(0,3);
+                int latency = Random.Shared.Next(6,501);
+                string ip = $"192.168.1.{Random.Shared.Next(0, 256)}";
+                int statusNumber;
+                if (randomNumber == 0)
+                {
+                    statusNumber = randomNumber2;
+                }else if (randomNumber == 1)
+                {
+                    statusNumber = 3;
+                }
+                else
+                {
+                    statusNumber = 4;
+                }
+                
+                string message = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "|" + level[randomNumber] + "|" + "/api/v1/" + path[randomNumber] + "|" + status[statusNumber] + "|" + latency + "|" + ip;
+                FileWriter.Log(message);
+            }
+            
             
             string fullFilePath = Path.GetFullPath(filePath);
             Console.WriteLine("output log path: "+fullFilePath);
