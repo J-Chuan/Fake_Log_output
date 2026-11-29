@@ -1,0 +1,73 @@
+﻿using System;
+using System.IO;
+using System.Text.RegularExpressions;
+
+namespace FakeLogOutput
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string folderName = "output_log";
+            if (!Directory.Exists(folderName))
+            {
+                Directory.CreateDirectory(folderName);
+            }
+            string fullPath = Path.GetFullPath(folderName);
+            Console.WriteLine("LogOutput Path:"+fullPath);
+            
+            Console.WriteLine("log line:");
+            var input=Console.ReadLine();
+            bool isTrue = int.TryParse(input, out int line);
+            if (!isTrue)
+            {
+                Console.WriteLine("日志行数输入错误，请输入整数行数！");
+            }
+            
+            //file Number name file
+            int fileNumber = 0;
+            string[] logFiles = Directory.GetFileSystemEntries(folderName, "*.log");
+            
+            foreach (string logPath in logFiles)
+            {
+                string fileName = Path.GetFileName(logPath);
+                Match match = LogSuffixRegex.Match(logPath);
+                if (match.Success)
+                {
+                    string suffix = match.Groups[1].Value;
+
+                    if (string.IsNullOrEmpty(suffix))
+                    {
+                        fileNumber = 0;
+                    }
+                    else
+                    {
+                        string numberString = suffix.Substring(1);
+                        fileNumber = int.Parse(numberString);
+                    }
+                }
+            }
+            
+            string filePath;
+            if (fileNumber == 0)
+            {
+                filePath = folderName + "/output.log";
+            }
+            else
+            {
+                filePath = folderName + $"output_{fileNumber}.log";
+            }
+            FileWriter.Init(filePath);
+            
+            DateTime now = DateTime.Now;
+            string information = $"#{now:yyyy-MM-dd HH:mm:ss} from:FakeLogOutput, no real meaning.";
+            FileWriter.Log(information);
+            
+            
+            string fullFilePath = Path.GetFullPath(filePath);
+            Console.WriteLine("output log path: "+fullFilePath);
+        }
+        private static readonly Regex LogSuffixRegex = new Regex(@"^output(_\d+)?\.log$",RegexOptions.Compiled);
+    }
+}
+//log temple = date:2026-11-29 + time 14:39:43 + level INFO + path "/api/v1/login" + status 200 + latency "45ms" + ip "192.168.1.1"
