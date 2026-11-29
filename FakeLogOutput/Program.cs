@@ -31,19 +31,19 @@ namespace FakeLogOutput
             foreach (string logPath in logFiles)
             {
                 string fileName = Path.GetFileName(logPath);
-                Match match = LogSuffixRegex.Match(logPath);
+                Match match = LogSuffixRegex.Match(fileName);
                 if (match.Success)
                 {
                     string suffix = match.Groups[1].Value;
 
                     if (string.IsNullOrEmpty(suffix))
                     {
-                        fileNumber = 0;
+                        fileNumber = Math.Max(fileNumber, 1);
                     }
                     else
                     {
                         string numberString = suffix.Substring(1);
-                        fileNumber = int.Parse(numberString);
+                        fileNumber = Math.Max(fileNumber, int.Parse(numberString));
                     }
                 }
             }
@@ -55,7 +55,7 @@ namespace FakeLogOutput
             }
             else
             {
-                filePath = folderName + $"output_{fileNumber}.log";
+                filePath = folderName + $"/output_{fileNumber + 1}.log";
             }
             FileWriter.Init(filePath);
             
