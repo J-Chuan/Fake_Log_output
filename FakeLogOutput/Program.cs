@@ -51,7 +51,7 @@ namespace FakeLogOutput
             string filePath;
             if (fileNumber == 0)
             {
-                filePath = folderName + "/output.log";
+                filePath = Path.Combine(folderName, "output.log");
             }
             else
             {
@@ -70,6 +70,7 @@ namespace FakeLogOutput
             {
                 int randomNumber = Random.Shared.Next(0,3);
                 int randomNumber2 = Random.Shared.Next(0,3);
+                int randomNumber3 = Random.Shared.Next(0,3);
                 int latency = Random.Shared.Next(6,501);
                 string ip = $"192.168.1.{Random.Shared.Next(0, 256)}";
                 int statusNumber;
@@ -85,12 +86,13 @@ namespace FakeLogOutput
                     statusNumber = 4;
                 }
                 
-                string message = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "|" + level[randomNumber] + "|" + "/api/v1/" + path[randomNumber] + "|" + status[statusNumber] + "|" + latency + "|" + ip;
+                string message = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "|" + level[randomNumber] + "|" + "/api/v1/" + path[randomNumber3] + "|" + status[statusNumber] + "|" + latency + "|" + ip;
                 FileWriter.Log(message);
             }
             
             
             string fullFilePath = Path.GetFullPath(filePath);
+            FileWriter.Close();
             Console.WriteLine("output log path: "+fullFilePath);
         }
         private static readonly Regex LogSuffixRegex = new Regex(@"^output(_\d+)?\.log$",RegexOptions.Compiled);

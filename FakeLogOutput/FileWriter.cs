@@ -6,26 +6,26 @@ namespace FakeLogOutput;
 
 public class FileWriter
 {
-    private static StreamWriter writer;
+    private static StreamWriter? _writer;
 
     public static void Init(string folderName)
     {
-        writer = new StreamWriter(folderName, append:true,Encoding.UTF8);
+        _writer = new StreamWriter(folderName, append:true,new UTF8Encoding(false));
     }
 
     public static void Log(string message)
     {
-        if (writer == null) { return; }
+        if (_writer == null) { return; }
         
-        writer.WriteLine(message);
-        writer.Flush();
+        _writer.WriteLine(message);
+        _writer.Flush();
     }
 
     public static void Close()
     {
-        if (writer != null)
+        if (_writer != null)
         {
-            writer.Close();
+            _writer.Close();
         }
     }
 }
